@@ -1,0 +1,39 @@
+<div th:fragment="watchlistTable">
+    <h2 class="mt-2 mb-4" style="color: #343a40;">My Personal Stock Watchlist</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Symbol</th>
+            <th>Stock Name</th>
+            <th>Current Price</th>
+            <th>Target Price</th>
+            <th>Notes</th>
+            <th>Added Date</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="entry : ${watchlistEntries}">
+            <td th:text="${entry.stock.symbol}">AAPL</td>
+            <td th:text="${entry.stock.name}">Apple Inc.</td>
+            <td th:text="${entry.stock.currentPrice}">180.50</td>
+            <td th:text="${entry.targetPrice}">200.00</td>
+            <td th:text="${entry.notes}">Notes</td>
+            <td th:text="${#temporals.format(entry.addedDate, 'dd-MM-yyyy HH:mm')}">19-10-2025</td>
+            <td>
+                <a th:href="@{/watchlist/edit/{id}(id=${entry.watchlistId})}" class="text-decoration-none fw-bold me-3 text-primary action-link">Edit</a>
+                <a th:href="@{/watchlist/delete/{id}(id=${entry.watchlistId})}"
+                   onclick="return confirm('Are you sure you want to remove this stock?');"
+                   class="text-decoration-none fw-bold text-danger action-link">
+                    Remove
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${watchlistEntries.isEmpty()}" class="mt-4 text-muted">
+        Your watchlist is currently empty. Start by adding a stock in the "Add Stock" tab.
+    </p>
+</div>

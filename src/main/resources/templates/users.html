@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Users</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 900px; margin: auto; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; } /* Blue header for users */
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        a { text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <a th:href="@{/}" style="font-size: 14px;">&lt; Back to Home</a>
+    <h1>Registered Users in System</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact No</th>
+            <th>Join Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.userId}">1</td>
+            <td th:text="${user.name}">User Name</td>
+            <td th:text="${user.email}">user@example.com</td>
+            <td th:text="${user.contactNo}">9876543210</td>
+            <td th:text="${#temporals.format(user.joinDate, 'dd-MM-yyyy HH:mm')}">19-10-2025</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${users.isEmpty()}" style="margin-top: 20px;">
+        No users found in the database.
+    </p>
+</div>
+</body>
+</html>

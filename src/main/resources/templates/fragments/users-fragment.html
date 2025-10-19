@@ -1,0 +1,52 @@
+<div th:fragment="usersTable">
+
+    <div class="card p-4 my-4" style="background-color: #f8f9fa; border: 1px solid #dee2e6;">
+        <h4 class="card-title" style="color: #007bff;">Register New User</h4>
+
+        <form th:action="@{/users/register}" method="post" th:object="${newUser}">
+
+            <div class="mb-3" style="margin-bottom: 1rem;">
+                <label for="userName" class="form-label" style="font-weight: bold;">Name</label>
+                <input type="text" class="form-control" id="userName" th:field="*{name}" required style="width: 100%; padding: 0.375rem 0.75rem; border: 1px solid #ced4da; border-radius: 0.25rem;">
+            </div>
+
+            <div class="mb-3" style="margin-bottom: 1rem;">
+                <label for="userEmail" class="form-label" style="font-weight: bold;">Email</label>
+                <input type="email" class="form-control" id="userEmail" th:field="*{email}" required style="width: 100%; padding: 0.375rem 0.75rem; border: 1px solid #ced4da; border-radius: 0.25rem;">
+            </div>
+
+            <div class="mb-3" style="margin-bottom: 1rem;">
+                <label for="userContact" class="form-label" style="font-weight: bold;">Contact No</label>
+                <input type="text" class="form-control" id="userContact" th:field="*{contactNo}" required style="width: 100%; padding: 0.375rem 0.75rem; border: 1px solid #ced4da; border-radius: 0.25rem;">
+            </div>
+
+            <button type="submit" class="btn btn-success" style="padding: 0.5rem 1rem; border: none; border-radius: 0.25rem; cursor: pointer;">Register User</button>
+        </form>
+    </div>
+
+    <h2 class="mt-5 mb-4" style="color: #343a40;">Registered Users</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contact No</th>
+            <th>Join Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.userId}">1</td>
+            <td th:text="${user.name}">User Name</td>
+            <td th:text="${user.email}">user@example.com</td>
+            <td th:text="${user.contactNo}">9876543210</td>
+            <td th:text="${#temporals.format(user.joinDate, 'dd-MM-yyyy HH:mm')}">19-10-2025</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${users.isEmpty()}" class="mt-4 text-muted">
+        No users found in the database.
+    </p>
+</div>
